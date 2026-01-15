@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* FIX PER IL CALENDARIO IN DARK MODE */
+.dark .rdp {
+  --rdp-day-hover-background-color: #334155;
+  --rdp-accent-color: #1e40af;
+}
+.dark .rdp-day {
+  color: #e2e8f0;
+}
+.dark .rdp-caption_label {
+  color: #f8fafc;
+}
+.dark .rdp-head_cell {
+  color: #94a3b8;
+}
+.dark .rdp-button:hover:not([disabled]) {
+  background-color: #334155;
+}
