@@ -33,8 +33,13 @@ export default function EventPage() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
+
       if (!user) {
-        router.push("/login");
+        // MODIFICA QUI: Reindirizzamento intelligente
+        // Se non sei loggato, vai al login portandoti dietro l'indirizzo attuale
+        router.push(
+          `/login?next=${encodeURIComponent(window.location.pathname)}`
+        );
         return;
       }
 
